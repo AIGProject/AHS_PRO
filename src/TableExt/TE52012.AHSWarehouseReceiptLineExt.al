@@ -1,0 +1,76 @@
+tableextension 52012 "AHS Warehouse Receipt Line Ext" extends "Warehouse Receipt Line"
+{
+    fields
+    {
+        field(52005; "AHS Driver"; Text[50])
+        {
+            Caption = 'AHS Driver';
+        }
+        field(52010; "AHS Number Plate"; Code[20])
+        {
+            Caption = 'AHS Number Plate';
+        }
+        field(52015; "AHS Starch"; Text[100])
+        {
+            Caption = 'AHS Starch';
+        }
+        field(52018; "AHS Starch %"; Decimal)
+        {
+            Caption = 'AHS Starch %';
+            DecimalPlaces = 0 : 5;
+            MinValue = 0;
+            MaxValue = 100;
+        }
+        field(52020; "AHS Impurities %"; Decimal)
+        {
+            Caption = 'AHS Impurities %';
+            DecimalPlaces = 0 : 5;
+            MinValue = 0;
+            MaxValue = 100;
+        }
+        field(52025; "AHS Humidity"; Text[50])
+        {
+            Caption = 'AHS Humidity';
+        }
+        field(52030; "AHS Notes For Humdity"; Text[250])
+        {
+            Caption = 'AHS Notes For Humdity';
+        }
+        field(52035; "AHS Sales Order"; Code[20])
+        {
+            Caption = 'AHS Sales Order';
+            DataClassification = CustomerContent;
+            TableRelation = "Sales Line"."Document No." where("No." = field("Item No."), "Outstanding Quantity" = filter(<> 0));
+        }
+        field(52055; "AHS Impurities Ticket No"; Text[20])
+        {
+            Caption = 'AHS Impurities Ticket No';
+        }
+        field(52060; "AHS Total Weighing Time"; DateTime)
+        {
+            Caption = 'AHS Total Weighing Time';
+        }
+        field(52065; "AHS Vehicle Weighing Time"; DateTime)
+        {
+            Caption = 'AHS Vehicle Weighing Time';
+        }
+        field(52070; "AHS Checkout Time"; DateTime)
+        {
+            Caption = 'AHS Checkout Time';
+        }
+        field(52075; "AHS Total Weighing"; Decimal)
+        {
+            Caption = 'AHS Total Weighing';
+            DecimalPlaces = 0 : 5;
+        }
+        field(52080; "AHS Vehicle Weighing"; Decimal)
+        {
+            Caption = 'AHS Vehicle Weighing';
+            DecimalPlaces = 0 : 5;
+        }
+        field(52085; "AHS Weighing Ticket No"; Code[20])
+        {
+            Caption = 'AHS Weighing Ticket No';
+        }
+    }
+}

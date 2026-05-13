@@ -1,0 +1,20 @@
+table 52022 "AHS Item Group"
+{
+    Caption = 'AHS Item Group';
+    DataClassification = CustomerContent;
+    LookupPageId = "AHS Item Group";
+
+    fields
+    {
+        field(5; "Code"; Code[20]) { Caption = 'Code'; }
+        field(10; "Description"; Text[150]) { Caption = 'Description'; }
+    }
+
+    keys
+    {
+        key(PK; "Code")
+        {
+            Clustered = true;
+        }
+    }
+}
