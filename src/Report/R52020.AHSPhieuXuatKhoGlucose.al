@@ -36,7 +36,7 @@ report 52020 "AHS Phieu Xuat Kho Glucose"
                     DataItemLinkReference = SH;
                     DataItemTableView = sorting("Document Type", "Document No.", "Line No.");
 
-                    column(Driver; "AHS Driver") { }
+                    column(Carrier; "AHS Carrier") { }
                     column(DriverPhoneNo; "AHS Driver Phone No") { }
                     column(NumberPlate; "AHS Number Plate") { }
                     column(ContainerNo; "NWV AHS Container No") { }

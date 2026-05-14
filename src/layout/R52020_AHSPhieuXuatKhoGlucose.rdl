@@ -573,14 +573,14 @@
                                   </TablixCell>
                                   <TablixCell>
                                     <CellContents>
-                                      <Textbox Name="Driver">
+                                      <Textbox Name="Carrier">
                                         <CanGrow>true</CanGrow>
                                         <KeepTogether>true</KeepTogether>
                                         <Paragraphs>
                                           <Paragraph>
                                             <TextRuns>
                                               <TextRun>
-                                                <Value>=Fields!Driver.Value</Value>
+                                                <Value>=Fields!Carrier.Value</Value>
                                                 <Style>
                                                   <FontWeight>Bold</FontWeight>
                                                 </Style>
@@ -589,7 +589,7 @@
                                             <Style />
                                           </Paragraph>
                                         </Paragraphs>
-                                        <rd:DefaultName>Driver</rd:DefaultName>
+                                        <rd:DefaultName>Carrier</rd:DefaultName>
                                         <Style>
                                           <Border>
                                             <Color>LightGrey</Color>
@@ -601,6 +601,7 @@
                                           <PaddingBottom>2pt</PaddingBottom>
                                         </Style>
                                       </Textbox>
+                                      <rd:Selected>true</rd:Selected>
                                     </CellContents>
                                   </TablixCell>
                                   <TablixCell>
@@ -2103,7 +2104,7 @@
                                           <Paragraph>
                                             <TextRuns>
                                               <TextRun>
-                                                <Value>Trưởng PBH</Value>
+                                                <Value>Trưởng PKD</Value>
                                                 <Style>
                                                   <FontWeight>Bold</FontWeight>
                                                 </Style>
@@ -2429,8 +2430,8 @@ End Function
         <Field Name="Text_Field_RepresentName">
           <DataField>Text_Field_RepresentName</DataField>
         </Field>
-        <Field Name="Driver">
-          <DataField>Driver</DataField>
+        <Field Name="Carrier">
+          <DataField>Carrier</DataField>
         </Field>
         <Field Name="DriverPhoneNo">
           <DataField>DriverPhoneNo</DataField>
