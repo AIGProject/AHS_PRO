@@ -4,11 +4,6 @@ pageextension 52016 "AHS Posted Whse Rcpt Sub Ext" extends "Posted Whse. Receipt
     {
         addlast(Control1)
         {
-            field("AHS Sales Order"; Rec."AHS Sales Order")
-            {
-                ApplicationArea = All;
-                ToolTip = 'Specifies the value of the AHS Sales Order field.', Comment = '%';
-            }
             field("AHS Driver"; Rec."AHS Driver")
             {
                 ApplicationArea = All;
@@ -83,6 +78,16 @@ pageextension 52016 "AHS Posted Whse Rcpt Sub Ext" extends "Posted Whse. Receipt
                 ApplicationArea = All;
                 ToolTip = 'Specifies the value of the AHS Vehicle Weighing field.', Comment = '%';
                 Caption = 'Khối Lượng Xe';
+            }
+            field("AHS Sales Order"; Rec."AHS Sales Order")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the AHS Sales Order field.', Comment = '%';
+            }
+            field("AHS Sales Order Line"; Rec."AHS Sales Order Line")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the AHS Sales Order Line field.', Comment = '%';
             }
         }
     }

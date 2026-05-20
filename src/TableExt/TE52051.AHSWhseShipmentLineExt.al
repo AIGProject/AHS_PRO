@@ -44,12 +44,16 @@ tableextension 52051 "AHS Whse Shipment Line Ext" extends "Warehouse Shipment Li
         {
             Caption = 'AHS Sales Order';
             DataClassification = CustomerContent;
-            TableRelation = "Sales Line"."Document No." where("No." = field("Item No."), "Outstanding Quantity" = filter(<> 0));
         }
         field(52070; "AHS Carrier"; Code[20])
         {
             Caption = 'AHS Carrier';
             TableRelation = "AHS Carrier";
+        }
+        field(52075; "AHS Sales Order Line"; Integer)
+        {
+            Caption = 'AHS Sales Order Line';
+            DataClassification = CustomerContent;
         }
     }
 }

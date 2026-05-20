@@ -50,5 +50,10 @@ tableextension 52052 "AHS Posted Whse Ship. Line Ext" extends "Posted Whse. Ship
             Caption = 'AHS Carrier';
             TableRelation = "AHS Carrier";
         }
+        field(52090; "AHS Sales Order Line"; Integer)
+        {
+            Caption = 'AHS Sales Order Line';
+            DataClassification = CustomerContent;
+        }
     }
 }

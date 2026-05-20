@@ -40,7 +40,6 @@ tableextension 52012 "AHS Warehouse Receipt Line Ext" extends "Warehouse Receipt
         {
             Caption = 'AHS Sales Order';
             DataClassification = CustomerContent;
-            TableRelation = "Sales Line"."Document No." where("No." = field("Item No."), "Outstanding Quantity" = filter(<> 0));
         }
         field(52055; "AHS Impurities Ticket No"; Text[20])
         {
@@ -71,6 +70,11 @@ tableextension 52012 "AHS Warehouse Receipt Line Ext" extends "Warehouse Receipt
         field(52085; "AHS Weighing Ticket No"; Code[20])
         {
             Caption = 'AHS Weighing Ticket No';
+        }
+        field(52090; "AHS Sales Order Line"; Integer)
+        {
+            Caption = 'AHS Sales Order Line';
+            DataClassification = CustomerContent;
         }
     }
 }

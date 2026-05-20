@@ -6,7 +6,11 @@ tableextension 52058 "AHS Transfer Receipt Line Ext" extends "Transfer Receipt L
         {
             Caption = 'AHS Sales Order';
             DataClassification = CustomerContent;
-            TableRelation = "Sales Line"."Document No." where("No." = field("Item No."), "Outstanding Quantity" = filter(<> 0));
+        }
+        field(52010; "AHS Sales Order Line"; Integer)
+        {
+            Caption = 'AHS Sales Order Line';
+            DataClassification = CustomerContent;
         }
     }
 }

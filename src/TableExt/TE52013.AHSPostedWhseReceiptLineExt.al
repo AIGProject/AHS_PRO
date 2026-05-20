@@ -71,5 +71,10 @@ tableextension 52013 "AHS Posted Whse Rcpt Line Ext" extends "Posted Whse. Recei
         {
             Caption = 'AHS Weighing Ticket No';
         }
+        field(52090; "AHS Sales Order Line"; Integer)
+        {
+            Caption = 'AHS Sales Order Line';
+            DataClassification = CustomerContent;
+        }
     }
 }
