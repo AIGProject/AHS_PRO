@@ -25,8 +25,8 @@ report 52020 "AHS Phieu Xuat Kho Glucose"
 
                 column(DocNo; "No.") { }
                 column(SelltoCustomerName; "Sell-to Customer Name") { }
+                column(Opt_Field_Search_SourceWH; Format(gOpt_Field_Search_SourceWH)) { }
                 column(Text_Field_Search_Reason; gText_Field_Search_Reason) { }
-                column(Text_Field_01; gText_Field_01) { }
                 column(Text_Field_02; gText_Field_02) { }
                 column(Text_Field_RepresentName; gText_Field_RepresentName) { }
 
@@ -36,13 +36,23 @@ report 52020 "AHS Phieu Xuat Kho Glucose"
                     DataItemLinkReference = SH;
                     DataItemTableView = sorting("Document Type", "Document No.", "Line No.");
 
-                    column(Carrier; "AHS Carrier") { }
+                    column(Carrier; GetCarrierInfo("AHS Carrier")) { }
+                    column(Driver; "AHS Driver") { }
                     column(DriverPhoneNo; "AHS Driver Phone No") { }
                     column(NumberPlate; "AHS Number Plate") { }
-                    column(ContainerNo; "NWV AHS Container No") { }
                     column(No; "No.") { }
-                    column(Description; Description) { }
                     column(UOM; "Unit of Measure Code") { }
+                    column(Description; gText_Field_Desc) { }
+                    column(ContainerNo; gText_Field_ContainerNo) { }
+
+                    trigger OnAfterGetRecord()
+                    begin
+                        gText_Field_ContainerNo := gCU_AHSGP.ConcatString("NWV AHS Container No", "AHS Trailer License Plate", '/');
+                        if "AHS Packing Code" <> '' then
+                            gText_Field_Desc := StrSubstNo('%1%2Đóng gói: %3', Description, gText_Crlf, "AHS Packing Code")
+                        else
+                            gText_Field_Desc := Description;
+                    end;
                 }
 
                 trigger OnPreDataItem()
@@ -117,6 +127,11 @@ report 52020 "AHS Phieu Xuat Kho Glucose"
                         ApplicationArea = All;
                         Caption = 'Lý do xuất';
                     }
+                    field(gOpt_Field_Search_SourceWH; gOpt_Field_Search_SourceWH)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Xuất tại kho';
+                    }
                     field(gText_Field_Search_Represent; gText_Field_Search_Represent)
                     {
                         ApplicationArea = All;
@@ -145,6 +160,7 @@ report 52020 "AHS Phieu Xuat Kho Glucose"
             lRec_AHSReportTitle: Record "AHS Report Title";
             lRec_CI: Record "Company Information";
         begin
+            gText_Crlf := gCU_TH.CRLFSeparator();
             gText_Field_TitleRpt := 'PHIẾU XUẤT KHO';
             gText_Field_Search_Reason := 'Xuất kho bán hàng';
 
@@ -153,8 +169,8 @@ report 52020 "AHS Phieu Xuat Kho Glucose"
             if lRec_AHSReportTitle.FindSet() then
                 repeat
                     case lRec_AHSReportTitle.Title of
-                        'T01':
-                            gText_Field_01 := lRec_AHSReportTitle."Title Description";
+                        // 'T01':
+                        //     gText_Field_01 := lRec_AHSReportTitle."Title Description";
                         'T02':
                             gText_Field_02 := lRec_AHSReportTitle."Title Description";
                     end;
@@ -167,6 +183,18 @@ report 52020 "AHS Phieu Xuat Kho Glucose"
         end;
     }
 
+    local procedure GetCarrierInfo(ipText_Code: Text): Text
+    var
+        lRec_Carrier: Record "AHS Carrier";
+    begin
+        if ipText_Code <> '' then begin
+            if lRec_Carrier.Get(ipText_Code) then
+                exit(lRec_Carrier.Description);
+        end;
+
+        exit('');
+    end;
+
     procedure SetParameters(ipText_DocNo: Text)
     begin
         gText_Search_DocNo := ipText_DocNo;
@@ -175,16 +203,21 @@ report 52020 "AHS Phieu Xuat Kho Glucose"
     var
         gOpt_Search_Copy: Option " ","1","2","3";
         gText_Search_DocNo: Text;
+        gOpt_Field_Search_SourceWH: Option "Kho Glucose","Kho Tinh Bột Sắn","Kho Bã Sấy";
         gText_Field_Search_Reason: Text;
         gText_Field_Search_Represent: Text;
         gText_Field_TitleRpt: Text;
         gText_Field_TitleComp: Text;
         gText_Field_RepresentName: Text;
         gText_Field_CompAddress: Text;
-        gText_Field_01: Text;
+        gText_Field_ContainerNo: Text;
+        gText_Field_Desc: Text;
+        // gText_Field_01: Text;
         gText_Field_02: Text;
         // gText_Field_03: Text;
         gText_Field_Copy: Text;
+        gText_Crlf: Text[2];
         gInt_Copy: Integer;
         gCU_AHSGP: Codeunit "AHS General Process";
+        gCU_TH: Codeunit "Type Helper";
 }

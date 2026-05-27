@@ -117,6 +117,20 @@ codeunit 52001 "AHS General Process"
         exit(0);
     end;
 
+    procedure ConcatString(ipText_1: Text; ipText_2: Text; ipText_Split: Text): Text
+    begin
+        if (ipText_1 <> '') and (ipText_2 <> '') then
+            exit(StrSubstNo('%1%2%3', ipText_1, ipText_Split, ipText_2))
+        else begin
+            if ipText_1 <> '' then
+                exit(ipText_1)
+            else
+                exit(ipText_2);
+        end;
+
+        exit('');
+    end;
+
     procedure AddString(var vtStrOrig: Text; ivtStrAdd: Text; ivtSplit: Text)
     begin
         if vtStrOrig = '' then begin

@@ -4,11 +4,6 @@ pageextension 52012 "AHS Sales Order Ext" extends "Sales Order"
     {
         addlast(General)
         {
-            field("NWV AHS PO No."; Rec."NWV AHS PO No.")
-            {
-                ApplicationArea = All;
-                ToolTip = 'Specifies the value of the PO No. field.', Comment = '%';
-            }
             field("AHS Notify"; Rec."AHS Notify")
             {
                 ApplicationArea = All;

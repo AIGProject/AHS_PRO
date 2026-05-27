@@ -84,5 +84,10 @@ tableextension 52011 "AHS Purchase Line Ext" extends "Purchase Line"
         {
             Caption = 'AHS Weighing Ticket No';
         }
+        field(52095; "AHS Raw Material Area"; Code[20])
+        {
+            Caption = 'AHS Raw Material Area';
+            TableRelation = "AHS Raw Material Area";
+        }
     }
 }

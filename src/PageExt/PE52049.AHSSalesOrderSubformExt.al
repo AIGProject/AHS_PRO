@@ -92,8 +92,7 @@ pageextension 52049 "AHS Sales Order Subform Ext" extends "Sales Order Subform"
                 ToolTip = 'Specifies the value of the AHS PH Level field.', Comment = '%';
             }
         }
-        moveafter("NWV AHS Container No"; "Requested Delivery Date")
-        moveafter("NWV AHS Seal No."; "Requested Delivery Date")
+        moveafter("AHS Seal Flexibag"; "Requested Delivery Date")
         modify(Quantity)
         {
             trigger OnAfterValidate()

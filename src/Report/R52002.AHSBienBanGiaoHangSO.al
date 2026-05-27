@@ -26,56 +26,79 @@ report 52002 "AHS Bien Ban Giao Hang SO"
             column(Text_Field_RepresentTel; gText_Field_RepresentTel) { }
             column(Text_Field_RepresentName; gText_Field_RepresentName) { }
 
-            dataitem(SL; "Sales Line")
+            dataitem(SH; "Sales Header")
             {
-                DataItemTableView = sorting("Document No.", "Line No.") where(Type = filter("Sales Line Type"::Item));
+                DataItemTableView = sorting("No.");
 
-                column(AHSDriver; "AHS Driver") { }
-                column(AHSDriverPhoneNo; "AHS Driver Phone No") { }
-                column(AHSNumberPlate; "AHS Number Plate") { }
-                column(ContainerNo; "NWV AHS Container No") { }
-                column(SealNo; "NWV AHS Seal No.") { }
-                column(AHSTrailerLicensePlate; "AHS Trailer License Plate") { }
-                column(OrderNo; "Document No.") { }
-                column(No; "No.") { }
-                column(Description; Description) { }
-                column(AHSPackingCode; "AHS Packing Code") { }
-                column(AHSPackingQty; "AHS Packing Qty") { }
-                column(UOM; "Unit of Measure") { }
-                column(Quantity; Quantity) { }
+                column(PostingDate; "Posting Date") { }
+                column(PONo; "NWV AHS PO No.") { }
+                column(SelltoCustomerName; gText_Field_SellToCustomerName) { }
+                column(ShiptoAddress; gText_Field_ShipToAddress) { }
+                column(SelltoAddress; gText_Field_SellToAddress) { }
+                column(Text_Field_Contact; gText_Field_Contact) { }
 
-                dataitem(SH; "Sales Header")
+                dataitem(SL; "Sales Line")
                 {
-                    DataItemLink = "No." = field("Document No.");
-                    DataItemTableView = sorting("No.");
+                    DataItemLink = "Document No." = field("No.");
+                    DataItemLinkReference = SH;
+                    DataItemTableView = sorting("Document No.", "Line No.") where(Type = filter("Sales Line Type"::Item));
 
-                    column(SelltoCustomerName; gText_Field_SellToCustomerName) { }
-                    // column(SelltoAddress; "Sell-to Address") { }
-                    column(ShiptoAddress; gText_Field_ShipToAddress) { }
-                    column(ShiptoPhoneNo; gText_Field_SellToPhoneNo) { }
-                    column(PostingDate; "Posting Date") { }
+                    column(Carrier; GetCarrierInfo("AHS Carrier")) { }
+                    column(Driver; "AHS Driver") { }
+                    column(DriverPhoneNo; "AHS Driver Phone No") { }
+                    column(NumberPlate; "AHS Number Plate") { }
+                    column(ContainerNo; "NWV AHS Container No") { }
+                    column(SealNo; "NWV AHS Seal No.") { }
+                    column(TrailerLicensePlate; "AHS Trailer License Plate") { }
+                    column(OrderNo; "Document No.") { }
+                    column(No; "No.") { }
+                    column(Description; Description) { }
+                    column(PackingCode; "AHS Packing Code") { }
+                    column(PackingQty; "AHS Packing Qty") { }
+                    column(UOM; "Unit of Measure") { }
+                    column(Quantity; Quantity) { }
+                }
 
-                    trigger OnAfterGetRecord()
-                    var
-                        lRec_POL: Record "NWV AHS Port Of Loading";
-                    begin
-                        gText_Field_SellToCustomerName := "Sell-to Customer Name";
-                        gText_Field_ShipToAddress := "Ship-to Address";
-                        gText_Field_SellToPhoneNo := "Ship-to Phone No.";
+                trigger OnAfterGetRecord()
+                var
+                    lRec_C: Record Customer;
+                    lRec_CT: Record Contact;
+                    lRec_EC: Record "NWV AHS End-Customer";
+                    lRec_POL: Record "NWV AHS Port Of Loading";
+                begin
+                    gText_Field_SellToCustomerName := "Sell-to Customer Name";
+                    gText_Field_SellToAddress := "Sell-to Address";
+                    gText_Field_ShipToAddress := "Ship-to Address";
+                    gText_Field_Contact := '';
 
-                        if "AHS Receipt Partner" <> '' then begin
-                            gText_Field_ShipToAddress := '';
-                            if lRec_POL.Get("AHS Receipt Partner") then begin
-                                gText_Field_SellToCustomerName := lRec_POL.Description;
-                                gText_Field_SellToPhoneNo := "AHS Receipt Contact Partner";
+                    if "AHS Receipt Partner" <> '' then begin
+                        gText_Field_SellToAddress := '';
+                        gText_Field_ShipToAddress := '';
+                        if lRec_POL.Get("AHS Receipt Partner") then begin
+                            gText_Field_SellToCustomerName := lRec_POL."AHS Description";
+                            gText_Field_Contact := "AHS Receipt Contact Partner";
+                        end;
+                    end else begin
+                        if "NWV AHS End-Customer No." <> '' then begin
+                            lRec_EC.Reset();
+                            if lRec_EC.Get("NWV AHS End-Customer No.") then begin
+                                gText_Field_ShipToAddress := lRec_EC."Ship-to Address";
+                                gText_Field_Contact := gCU_AHSGP.ConcatString(lRec_EC."AHS Contact Name", lRec_EC."AHS Phone No", ' - ');
+                            end;
+                        end else begin
+                            lRec_C.Reset();
+                            if lRec_C.Get("Sell-to Customer No.") then begin
+                                lRec_CT.Reset();
+                                if lRec_CT.Get(lRec_C."Primary Contact No.") then
+                                    gText_Field_Contact := gCU_AHSGP.ConcatString(lRec_CT."Name", lRec_CT."Phone No.", ' - ');
                             end;
                         end;
                     end;
-                }
+                end;
 
                 trigger OnPreDataItem()
                 begin
-                    SL.SetFilter("Document No.", gText_Search_DocNo);
+                    SetFilter("No.", gText_Search_DocNo);
                 end;
             }
         }
@@ -132,6 +155,18 @@ report 52002 "AHS Bien Ban Giao Hang SO"
         end;
     }
 
+    local procedure GetCarrierInfo(ipText_Code: Text): Text
+    var
+        lRec_Carrier: Record "AHS Carrier";
+    begin
+        if ipText_Code <> '' then begin
+            if lRec_Carrier.Get(ipText_Code) then
+                exit(lRec_Carrier.Description);
+        end;
+
+        exit('');
+    end;
+
     procedure SetParameters(ipText_Doc: Text)
     begin
         gText_Search_DocNo := ipText_Doc;
@@ -139,7 +174,7 @@ report 52002 "AHS Bien Ban Giao Hang SO"
 
     var
         gText_Field_SellToCustomerName: Text;
-        gText_Field_SellToPhoneNo: Text;
+        gText_Field_SellToAddress: Text;
         gText_Field_ShipToAddress: Text;
         gText_Search_DocNo: Text;
         gText_Field_Search_Represent: Text;
@@ -147,5 +182,6 @@ report 52002 "AHS Bien Ban Giao Hang SO"
         gText_Field_RepresentTitle: Text;
         gText_Field_RepresentTel: Text;
         gText_Field_TitleRpt: Text;
+        gText_Field_Contact: Text;
         gCU_AHSGP: Codeunit "AHS General Process";
 }

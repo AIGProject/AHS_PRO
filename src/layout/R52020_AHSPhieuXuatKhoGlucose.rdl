@@ -154,7 +154,7 @@
                                           <Border>
                                             <Style>Solid</Style>
                                           </Border>
-                                          <VerticalAlign>Bottom</VerticalAlign>
+                                          <VerticalAlign>Middle</VerticalAlign>
                                           <PaddingLeft>2pt</PaddingLeft>
                                           <PaddingRight>2pt</PaddingRight>
                                           <PaddingTop>2pt</PaddingTop>
@@ -528,13 +528,13 @@
                                 <Width>4.65441cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>7.76496cm</Width>
+                                <Width>7.02434cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>3.00844cm</Width>
+                                <Width>3.44907cm</Width>
                               </TablixColumn>
                               <TablixColumn>
-                                <Width>3.97219cm</Width>
+                                <Width>4.27219cm</Width>
                               </TablixColumn>
                             </TablixColumns>
                             <TablixRows>
@@ -573,14 +573,14 @@
                                   </TablixCell>
                                   <TablixCell>
                                     <CellContents>
-                                      <Textbox Name="Carrier">
+                                      <Textbox Name="Driver">
                                         <CanGrow>true</CanGrow>
                                         <KeepTogether>true</KeepTogether>
                                         <Paragraphs>
                                           <Paragraph>
                                             <TextRuns>
                                               <TextRun>
-                                                <Value>=Fields!Carrier.Value</Value>
+                                                <Value>=Fields!Driver.Value</Value>
                                                 <Style>
                                                   <FontWeight>Bold</FontWeight>
                                                 </Style>
@@ -589,7 +589,7 @@
                                             <Style />
                                           </Paragraph>
                                         </Paragraphs>
-                                        <rd:DefaultName>Carrier</rd:DefaultName>
+                                        <rd:DefaultName>Driver</rd:DefaultName>
                                         <Style>
                                           <Border>
                                             <Color>LightGrey</Color>
@@ -601,7 +601,6 @@
                                           <PaddingBottom>2pt</PaddingBottom>
                                         </Style>
                                       </Textbox>
-                                      <rd:Selected>true</rd:Selected>
                                     </CellContents>
                                   </TablixCell>
                                   <TablixCell>
@@ -705,21 +704,21 @@
                                   </TablixCell>
                                   <TablixCell>
                                     <CellContents>
-                                      <Textbox Name="SelltoCustomerName">
+                                      <Textbox Name="Carrier">
                                         <CanGrow>true</CanGrow>
                                         <KeepTogether>true</KeepTogether>
                                         <Paragraphs>
                                           <Paragraph>
                                             <TextRuns>
                                               <TextRun>
-                                                <Value>=Fields!SelltoCustomerName.Value</Value>
+                                                <Value>=Fields!Carrier.Value</Value>
                                                 <Style />
                                               </TextRun>
                                             </TextRuns>
                                             <Style />
                                           </Paragraph>
                                         </Paragraphs>
-                                        <rd:DefaultName>SelltoCustomerName</rd:DefaultName>
+                                        <rd:DefaultName>Carrier</rd:DefaultName>
                                         <Style>
                                           <Border>
                                             <Color>LightGrey</Color>
@@ -742,7 +741,7 @@
                                           <Paragraph>
                                             <TextRuns>
                                               <TextRun>
-                                                <Value>Số cont:</Value>
+                                                <Value>Số cont/ Số Mooc:</Value>
                                                 <Style>
                                                   <FontWeight>Bold</FontWeight>
                                                 </Style>
@@ -963,21 +962,21 @@
                                   </TablixCell>
                                   <TablixCell>
                                     <CellContents>
-                                      <Textbox Name="Text_Field_01">
+                                      <Textbox Name="Opt_Field_Search_SourceWH">
                                         <CanGrow>true</CanGrow>
                                         <KeepTogether>true</KeepTogether>
                                         <Paragraphs>
                                           <Paragraph>
                                             <TextRuns>
                                               <TextRun>
-                                                <Value>=Fields!Text_Field_01.Value</Value>
+                                                <Value>=Fields!Opt_Field_Search_SourceWH.Value</Value>
                                                 <Style />
                                               </TextRun>
                                             </TextRuns>
                                             <Style />
                                           </Paragraph>
                                         </Paragraphs>
-                                        <rd:DefaultName>Text_Field_01</rd:DefaultName>
+                                        <rd:DefaultName>Opt_Field_Search_SourceWH</rd:DefaultName>
                                         <Style>
                                           <Border>
                                             <Color>LightGrey</Color>
@@ -1615,7 +1614,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.9cm</Height>
+                  <Height>0.6cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1691,17 +1690,6 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>=Fields!Description.Value</Value>
-                                  <Style />
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Center</TextAlign>
-                              </Style>
-                            </Paragraph>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>Đóng túi Flexibag</Value>
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2171,14 +2159,14 @@
                                   </TablixCell>
                                   <TablixCell>
                                     <CellContents>
-                                      <Textbox Name="Textbox85">
+                                      <Textbox Name="Driver1">
                                         <CanGrow>true</CanGrow>
                                         <KeepTogether>true</KeepTogether>
                                         <Paragraphs>
                                           <Paragraph>
                                             <TextRuns>
                                               <TextRun>
-                                                <Value />
+                                                <Value>=Fields!Driver.Value</Value>
                                                 <Style>
                                                   <FontWeight>Bold</FontWeight>
                                                 </Style>
@@ -2189,7 +2177,7 @@
                                             </Style>
                                           </Paragraph>
                                         </Paragraphs>
-                                        <rd:DefaultName>Textbox85</rd:DefaultName>
+                                        <rd:DefaultName>Driver1</rd:DefaultName>
                                         <Style>
                                           <Border>
                                             <Color>LightGrey</Color>
@@ -2202,6 +2190,7 @@
                                           <PaddingBottom>2pt</PaddingBottom>
                                         </Style>
                                       </Textbox>
+                                      <rd:Selected>true</rd:Selected>
                                     </CellContents>
                                   </TablixCell>
                                   <TablixCell>
@@ -2330,7 +2319,7 @@
             <DataSetName>DataSet_Result</DataSetName>
             <Top>0cm</Top>
             <Left>0cm</Left>
-            <Height>12.3cm</Height>
+            <Height>12cm</Height>
             <Width>19.4cm</Width>
             <Style>
               <Border>
@@ -2339,7 +2328,7 @@
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>12.3cm</Height>
+        <Height>12cm</Height>
         <Style />
       </Body>
       <Width>19.4cm</Width>
@@ -2418,11 +2407,11 @@ End Function
         <Field Name="SelltoCustomerName">
           <DataField>SelltoCustomerName</DataField>
         </Field>
+        <Field Name="Opt_Field_Search_SourceWH">
+          <DataField>Opt_Field_Search_SourceWH</DataField>
+        </Field>
         <Field Name="Text_Field_Search_Reason">
           <DataField>Text_Field_Search_Reason</DataField>
-        </Field>
-        <Field Name="Text_Field_01">
-          <DataField>Text_Field_01</DataField>
         </Field>
         <Field Name="Text_Field_02">
           <DataField>Text_Field_02</DataField>
@@ -2433,23 +2422,26 @@ End Function
         <Field Name="Carrier">
           <DataField>Carrier</DataField>
         </Field>
+        <Field Name="Driver">
+          <DataField>Driver</DataField>
+        </Field>
         <Field Name="DriverPhoneNo">
           <DataField>DriverPhoneNo</DataField>
         </Field>
         <Field Name="NumberPlate">
           <DataField>NumberPlate</DataField>
         </Field>
-        <Field Name="ContainerNo">
-          <DataField>ContainerNo</DataField>
-        </Field>
         <Field Name="No">
           <DataField>No</DataField>
+        </Field>
+        <Field Name="UOM">
+          <DataField>UOM</DataField>
         </Field>
         <Field Name="Description">
           <DataField>Description</DataField>
         </Field>
-        <Field Name="UOM">
-          <DataField>UOM</DataField>
+        <Field Name="ContainerNo">
+          <DataField>ContainerNo</DataField>
         </Field>
       </Fields>
       <Query>

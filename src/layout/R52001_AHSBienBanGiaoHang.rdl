@@ -1239,7 +1239,7 @@
                                   </Style>
                                 </TextRun>
                                 <TextRun>
-                                  <Value>=Fields!ShiptoAddress.Value</Value>
+                                  <Value>=Fields!SelltoAddress.Value</Value>
                                   <Style>
                                     <FontSize>9pt</FontSize>
                                   </Style>
@@ -1273,14 +1273,14 @@
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox71">
+                        <Textbox Name="Textbox74">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Điện thoại</Value>
+                                  <Value>Địa chỉ giao hàng</Value>
                                   <Style>
                                     <FontSize>9pt</FontSize>
                                   </Style>
@@ -1320,7 +1320,7 @@
                                   </Style>
                                 </TextRun>
                                 <TextRun>
-                                  <Value>=Fields!ShiptoPhoneNo.Value</Value>
+                                  <Value>=Fields!ShiptoAddress.Value</Value>
                                   <Style>
                                     <FontSize>9pt</FontSize>
                                   </Style>
@@ -1330,6 +1330,168 @@
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>Textbox69</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>4</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.6cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox44">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Liên hệ</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox20</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>2</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox31">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>:  </Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                                <TextRun>
+                                  <Value>=Fields!Text_Field_Contact.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox31</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>4</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.6cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox50">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Số PO</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox31</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>2</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox38">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>:  </Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                                <TextRun>
+                                  <Value>=Fields!PONo.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox38</rd:DefaultName>
                           <Style>
                             <Border>
                               <Color>LightGrey</Color>
@@ -1452,6 +1614,13 @@
                                     <FontSize>9pt</FontSize>
                                   </Style>
                                 </TextRun>
+                                <TextRun>
+                                  <Value>=Fields!Carrier.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
                               </TextRuns>
                               <Style />
                             </Paragraph>
@@ -1528,7 +1697,7 @@
                                   </Style>
                                 </TextRun>
                                 <TextRun>
-                                  <Value>=Fields!AHSDriver.Value</Value>
+                                  <Value>=Fields!Driver.Value</Value>
                                   <Style>
                                     <FontSize>9pt</FontSize>
                                   </Style>
@@ -1609,7 +1778,7 @@
                                   </Style>
                                 </TextRun>
                                 <TextRun>
-                                  <Value>=Fields!AHSDriverPhoneNo.Value</Value>
+                                  <Value>=Fields!DriverPhoneNo.Value</Value>
                                   <Style>
                                     <FontSize>9pt</FontSize>
                                   </Style>
@@ -1690,7 +1859,7 @@
                                   </Style>
                                 </TextRun>
                                 <TextRun>
-                                  <Value>=Fields!AHSNumberPlate.Value</Value>
+                                  <Value>=Fields!NumberPlate.Value</Value>
                                   <Style>
                                     <FontSize>9pt</FontSize>
                                   </Style>
@@ -1933,7 +2102,7 @@
                                   </Style>
                                 </TextRun>
                                 <TextRun>
-                                  <Value>=Fields!AHSTrailerLicensePlate.Value</Value>
+                                  <Value>=Fields!TrailerLicensePlate.Value</Value>
                                   <Style>
                                     <FontSize>9pt</FontSize>
                                   </Style>
@@ -2247,7 +2416,7 @@
                                   </Style>
                                 </TextRun>
                                 <TextRun>
-                                  <Value>=IIF(Fields!AHSPackingCode.Value = "", "", "(" + Fields!AHSPackingCode.Value + ")")</Value>
+                                  <Value>=IIF(Fields!PackingCode.Value = "", "", "(" + Fields!PackingCode.Value + ")")</Value>
                                   <Style>
                                     <FontSize>9pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2361,7 +2530,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Rownumber("AHSNumberPlate")</Value>
+                                  <Value>=Rownumber("NumberPlate")</Value>
                                   <Style>
                                     <FontSize>9pt</FontSize>
                                   </Style>
@@ -2425,7 +2594,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!AHSPackingQty.Value</Value>
+                                  <Value>=Fields!PackingQty.Value</Value>
                                   <Style>
                                     <FontSize>9pt</FontSize>
                                     <Format>n2</Format>
@@ -2548,7 +2717,6 @@
                           </Style>
                         </Textbox>
                         <ColSpan>6</ColSpan>
-                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                     <TablixCell />
@@ -3512,16 +3680,11 @@
             <TablixRowHierarchy>
               <TablixMembers>
                 <TablixMember>
-                  <Group Name="AHSNumberPlate">
+                  <Group Name="NumberPlate">
                     <GroupExpressions>
-                      <GroupExpression>=Fields!AHSNumberPlate.Value</GroupExpression>
+                      <GroupExpression>=Fields!NumberPlate.Value</GroupExpression>
                     </GroupExpressions>
                   </Group>
-                  <SortExpressions>
-                    <SortExpression>
-                      <Value>=Fields!AHSNumberPlate.Value</Value>
-                    </SortExpression>
-                  </SortExpressions>
                   <TablixMembers>
                     <TablixMember>
                       <KeepWithGroup>After</KeepWithGroup>
@@ -3596,7 +3759,13 @@
                       <KeepWithGroup>After</KeepWithGroup>
                     </TablixMember>
                     <TablixMember>
-                      <Group Name="Details1" />
+                      <KeepWithGroup>After</KeepWithGroup>
+                    </TablixMember>
+                    <TablixMember>
+                      <KeepWithGroup>After</KeepWithGroup>
+                    </TablixMember>
+                    <TablixMember>
+                      <Group Name="Details" />
                     </TablixMember>
                     <TablixMember>
                       <KeepWithGroup>Before</KeepWithGroup>
@@ -3635,7 +3804,7 @@
             <DataSetName>DataSet_Result</DataSetName>
             <Top>0cm</Top>
             <Left>0cm</Left>
-            <Height>24.5512cm</Height>
+            <Height>25.7512cm</Height>
             <Width>18.38811cm</Width>
             <Style>
               <Border>
@@ -3644,7 +3813,7 @@
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>24.8512cm</Height>
+        <Height>25.7512cm</Height>
         <Style />
       </Body>
       <Width>18.38811cm</Width>
@@ -3732,14 +3901,35 @@ End Function
         <Field Name="Text_Field_RepresentName">
           <DataField>Text_Field_RepresentName</DataField>
         </Field>
-        <Field Name="AHSDriver">
-          <DataField>AHSDriver</DataField>
+        <Field Name="PostingDate">
+          <DataField>PostingDate</DataField>
         </Field>
-        <Field Name="AHSDriverPhoneNo">
-          <DataField>AHSDriverPhoneNo</DataField>
+        <Field Name="PONo">
+          <DataField>PONo</DataField>
         </Field>
-        <Field Name="AHSNumberPlate">
-          <DataField>AHSNumberPlate</DataField>
+        <Field Name="SelltoCustomerName">
+          <DataField>SelltoCustomerName</DataField>
+        </Field>
+        <Field Name="ShiptoAddress">
+          <DataField>ShiptoAddress</DataField>
+        </Field>
+        <Field Name="SelltoAddress">
+          <DataField>SelltoAddress</DataField>
+        </Field>
+        <Field Name="Text_Field_Contact">
+          <DataField>Text_Field_Contact</DataField>
+        </Field>
+        <Field Name="Carrier">
+          <DataField>Carrier</DataField>
+        </Field>
+        <Field Name="Driver">
+          <DataField>Driver</DataField>
+        </Field>
+        <Field Name="DriverPhoneNo">
+          <DataField>DriverPhoneNo</DataField>
+        </Field>
+        <Field Name="NumberPlate">
+          <DataField>NumberPlate</DataField>
         </Field>
         <Field Name="ContainerNo">
           <DataField>ContainerNo</DataField>
@@ -3747,8 +3937,8 @@ End Function
         <Field Name="SealNo">
           <DataField>SealNo</DataField>
         </Field>
-        <Field Name="AHSTrailerLicensePlate">
-          <DataField>AHSTrailerLicensePlate</DataField>
+        <Field Name="TrailerLicensePlate">
+          <DataField>TrailerLicensePlate</DataField>
         </Field>
         <Field Name="DocumentNo">
           <DataField>DocumentNo</DataField>
@@ -3762,14 +3952,14 @@ End Function
         <Field Name="Description">
           <DataField>Description</DataField>
         </Field>
-        <Field Name="AHSPackingCode">
-          <DataField>AHSPackingCode</DataField>
+        <Field Name="PackingCode">
+          <DataField>PackingCode</DataField>
         </Field>
-        <Field Name="AHSPackingQty">
-          <DataField>AHSPackingQty</DataField>
+        <Field Name="PackingQty">
+          <DataField>PackingQty</DataField>
         </Field>
-        <Field Name="AHSPackingQtyFormat">
-          <DataField>AHSPackingQtyFormat</DataField>
+        <Field Name="PackingQtyFormat">
+          <DataField>PackingQtyFormat</DataField>
         </Field>
         <Field Name="UOM">
           <DataField>UOM</DataField>
@@ -3779,18 +3969,6 @@ End Function
         </Field>
         <Field Name="QuantityFormat">
           <DataField>QuantityFormat</DataField>
-        </Field>
-        <Field Name="SelltoCustomerName">
-          <DataField>SelltoCustomerName</DataField>
-        </Field>
-        <Field Name="ShiptoAddress">
-          <DataField>ShiptoAddress</DataField>
-        </Field>
-        <Field Name="ShiptoPhoneNo">
-          <DataField>ShiptoPhoneNo</DataField>
-        </Field>
-        <Field Name="PostingDate">
-          <DataField>PostingDate</DataField>
         </Field>
       </Fields>
       <Query>

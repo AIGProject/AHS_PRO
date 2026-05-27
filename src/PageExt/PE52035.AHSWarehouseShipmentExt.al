@@ -9,6 +9,23 @@ pageextension 52035 "AHS Warehouse Shipment Ext" extends "Warehouse Shipment"
                 ApplicationArea = All;
                 ToolTip = 'If enabled, the system will skip the validation of transport information fields when posting the shipment.', Comment = '%';
             }
+            field("AHS Source No."; Rec."AHS Source No.")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the AHS Source No. field.', Comment = '%';
+            }
+            field("AHS Customer Name"; Rec."AHS Customer Name")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the AHS Customer Name field.', Comment = '%';
+                DrillDown = false;
+            }
+            field("AHS End Customer Name"; Rec."AHS End Customer Name")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the AHS End Customer Name field.', Comment = '%';
+                DrillDown = false;
+            }
         }
         addlast(Shipping)
         {

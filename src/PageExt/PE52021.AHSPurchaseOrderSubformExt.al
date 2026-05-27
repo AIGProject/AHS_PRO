@@ -14,6 +14,12 @@ pageextension 52021 "AHS Purchase Order Subform Ext" extends "Purchase Order Sub
                 ApplicationArea = All;
                 ToolTip = 'Specifies the value of the AHS Type Of Delivery field.', Comment = '%';
             }
+            field("AHS Raw Material Area"; Rec."AHS Raw Material Area")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the AHS Raw Material Area field.', Comment = '%';
+                Caption = 'Vùng Nguyên Liệu';
+            }
             field("AHS Number Plate"; Rec."AHS Number Plate")
             {
                 ApplicationArea = All;
